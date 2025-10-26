@@ -1,0 +1,53 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "assigneesFromCodeOwners": "true",
+  "platformAutomerge": "true",
+  "commitMessagePrefix": "chore(deps): ",
+  "dependencyDashboard": "false",
+  "rebaseWhen": "conflicted",
+  "schedule": "* 0-3 1 * *",
+  "prHourlyLimit": 5,
+  "minimumReleaseAge": "14 days",
+  "rangeStrategy": "pin",
+  "postUpdateOptions": ["gomodUpdateImportPaths", "gomodTidy"],
+  "packageRules": [
+    {
+      "groupName": "js minor and patch",
+      "matchCategories": ["js"],
+      "matchUpdateTypes": ["digest", "patch", "minor"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "groupName": "go minor and patch",
+      "matchCategories": ["golang"],
+      "matchUpdateTypes": ["digest", "patch", "minor"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "groupName": "python minor and patch",
+      "matchCategories": ["python"],
+      "matchUpdateTypes": ["digest", "patch", "minor"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "groupName": "infra minor and patch",
+      "matchCategories": ["iac", "kubernetes", "terraform", "docker", "helm"],
+      "matchUpdateTypes": ["digest", "patch", "minor"],
+      "minimumReleaseAge": "3 days"
+    },
+    {
+      "groupName": "dev minor and patch",
+      "matchDepTypes": ["devDependencies"],
+      "matchUpdateTypes": ["digest", "patch", "minor"],
+      "minimumReleaseAge": "3 days",
+      "automerge": true
+    },
+    {
+      "groupName": "actions",
+      "matchManagers": ["github-actions"],
+      "minimumReleaseAge": "3 days",
+      "automerge": true
+    }
+  ]
+}
